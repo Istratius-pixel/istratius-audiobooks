@@ -1,0 +1,59 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# PyTorch with CUDA 12.8 (для CPU замените на версии с https://download.pytorch.org/whl/cpu)
+torch==2.11.0+cu128
+torchaudio==2.11.0+cu128
+
+# TTS engine
+qwen-tts==0.1.1
+transformers==4.57.3
+tokenizers==0.22.2
+safetensors==0.8.0
+huggingface_hub==0.36.2
+accelerate==1.12.0
+einops==0.8.2
+
+# GUI
+PySide6==6.12.1
+
+# Audio processing
+numpy==2.5.5
+scipy==1.18.1
+librosa==1.0.1
+soundfile==0.14.0
+soxr==1.2.0
+numba==0.68.1
+llvmlite==0.50.0
+scikit-learn==1.10.0
+joblib==1.6.0
+threadpoolctl==3.8.0
+Pillow==12.3.0
+
+# Book formats and MP3 tags
+pymupdf==2.3
+EbookLib==0.21
+lxml==6.2.1
+python-docx==1.2.0
+mutagen==1.48.1
+
+# Utilities
+requests==2.34.2
+tqdm==4.70.2
+regex==2026.12.32
+PyYAML==6.0.5
+psutil==7.2.2
+sympy==1.14.0
+networkx==3.7
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+fsspec==2026.9.0
+filelock==4.6.1
+packaging==26.4
+typing_extensions==4.16.0
+setuptools==78.1.0
+cffi==2.1.1
+pycparser==3.12
+colorama==0.4.6
+decorator==5.3.2
+pooch==1.9.0
+msgpack==1.2.4

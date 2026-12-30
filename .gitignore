@@ -1,0 +1,47 @@
+# Virtual environment and Python caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Models, caches and generated books
+models/
+cache/
+audiobooks/
+tests/out/
+demo/
+ffmpeg/
+
+# Build artifacts and installers
+dist/
+build_portable/
+*.exe
+*.7z
+*.bin
+*.zip
+
+# Local settings and secrets
+config.json
+.env
+*.key
+*.pem
+
+# Personal voice recordings (keep private)
+voices/voice_4*
+voices/voice_5*
+voices/voice_custom_*
+voices/backup/
+
+# External dev tool with its own model weights
+tools/meter2/
+
+# Tool caches and OS/editor files
+.v2c/
+.video_agent/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local test screenshots
+tests/fix_*.png
