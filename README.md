@@ -82,9 +82,9 @@ winget install Gyan.FFmpeg
 
 ### Шаг 3. Скачайте проект и запустите установку
 
-1. На странице репозитория нажмите **Code → Download ZIP** и распакуйте в папку без
-   кириллицы в пути (например, `C:\Audiobooks`), либо сделайте
-   `git clone https://github.com/Istratius-pixel/istratius-audiobooks.git`.
+1. [Скачайте ZIP-архив проекта](https://github.com/Istratius-pixel/istratius-audiobooks/archive/refs/heads/main.zip)
+   и распакуйте в папку без кириллицы в пути (например, `C:\Audiobooks`), либо
+   выполните `git clone https://github.com/Istratius-pixel/istratius-audiobooks.git`.
 2. Дважды щёлкните **`install.bat`**.
 
 Скрипт сам:
