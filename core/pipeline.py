@@ -59,7 +59,7 @@ def _voice_fingerprint(voice_id):
 def book_cache_key(book_path, voice_id):
     st = os.stat(book_path)
     raw = (f"{os.path.abspath(book_path)}|{st.st_size}|{st.st_mtime_ns}|{voice_id}"
-           f"|{_voice_fingerprint(voice_id)}|base-v6")
+           f"|{_voice_fingerprint(voice_id)}|base-v7")
     return hashlib.md5(raw.encode("utf-8")).hexdigest()[:12]
 
 
