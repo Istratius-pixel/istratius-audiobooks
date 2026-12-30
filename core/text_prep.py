@@ -105,6 +105,49 @@ def _glue_paragraphs(paragraphs):
     return out
 
 
+def _join_chunk_text(a, b):
+    """Соединяет два коротких фрагмента, ставя точку, если её нет в конце."""
+    a, b = (a or "").strip(), (b or "").strip()
+    if not a:
+        return b
+    if not b:
+        return a
+    if a[-1] in ".!?…:;»\"')":
+        return a + " " + b
+    return a + ". " + b
+
+
+def _merge_short_chunks(chunks, min_short=80):
+    """Склеивает слишком короткие фрагменты с соседними.
+
+    Короткие куски вроде заголовка «Коротко» или обрывка строки модель иногда
+    озвучивает другим тембром и с отдельной интонацией; лучше отдавать их
+    одним фрагментом с продолжением.
+    """
+    if len(chunks) <= 1:
+        return chunks
+    out = []
+    for c in chunks:
+        if out and len(out[-1].text) < min_short:
+            prev = out[-1]
+            out[-1] = Chunk(
+                text=_join_chunk_text(prev.text, c.text),
+                raw=(prev.raw + " " + c.raw)[:400],
+                pause_after=c.pause_after,
+            )
+        else:
+            out.append(c)
+    if len(out) > 1 and len(out[-1].text) < min_short:
+        c = out.pop()
+        prev = out[-1]
+        out[-1] = Chunk(
+            text=_join_chunk_text(prev.text, c.text),
+            raw=(prev.raw + " " + c.raw)[:400],
+            pause_after=c.pause_after,
+        )
+    return out
+
+
 def make_chunks(chapter_text, min_len=140, max_len=450, chunk_pause=0.45, para_pause=0.65):
     """Режет текст главы на фразы, не разрывая предложения; паузы — по знакам
     препинания: 0.45 с между предложениями (граница фрагмента), 0.65 с между абзацами."""
@@ -143,4 +186,4 @@ def make_chunks(chapter_text, min_len=140, max_len=450, chunk_pause=0.45, para_p
                 raw=raw[:400],
                 pause_after=para_pause if i == len(para_chunks) - 1 else chunk_pause,
             ))
-    return chunks
+    return _merge_short_chunks(chunks)
