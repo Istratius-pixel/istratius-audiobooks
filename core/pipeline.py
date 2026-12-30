@@ -244,7 +244,7 @@ def build_audiobook(book_path, output_dir, work_dir, voice, engine,
         )
         if prompt is None:
             prompt = engine.prepare_voice(voice["ref_wav"], voice["ref_text"])
-        texts = [stress_mod.apply_overrides(jobs[j]["chunks"][k].text) for j, k in batch]
+        texts = [stress_mod.apply_overrides(jobs[j]["chunks"][k].text, voice_id=voice["id"]) for j, k in batch]
         results = engine.synthesize_batch(texts, prompt)
         finished = set()
         for (j, k), (wav, sr) in zip(batch, results):

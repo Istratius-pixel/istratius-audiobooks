@@ -116,16 +116,26 @@ def mark_stress(text, log=None):
     return re.sub(r"[ \t]+", " ", marked).strip()
 
 
-def apply_overrides(text):
-    """Только словарные ударения (stress_overrides.json + бодигра́ф), без RUAccent.
+def apply_overrides(text, voice_id=None):
+    """Только словарные замены (stress_overrides.json), без RUAccent.
 
-    Для базовой модели Qwen3-TTS: RUAccent-метки на всех словах ей вредят
-    (тормозят речь и ломают паузы), а точечная метка на проблемном слове —
-    помогает.
+    Для конкретного голоса можно задать stress_overrides_<voice_id>.json —
+    его записи перекрывают общий словарь (например, voice_4 произносит
+    «бодиграф» правильно без дефиса, а старым голосам нужен «боди-граф»).
     """
     if not text:
         return text
     overrides = _load_overrides()
+    if voice_id:
+        p = os.path.join(ROOT, f"stress_overrides_{voice_id}.json")
+        try:
+            with open(p, "r", encoding="utf-8") as f:
+                extra = json.load(f)
+            if isinstance(extra, dict):
+                for k, v in extra.items():
+                    overrides[str(k).lower()] = plus_to_acute(str(v))
+        except Exception:
+            pass
     return _WORD_RE.sub(lambda m: _fix_word(m, overrides), text)
 
 
