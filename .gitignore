@@ -44,3 +44,6 @@ Thumbs.db
 
 # Local test screenshots
 tests/fix_*.png
+
+# Third-party voice not for publication
+voices/voice_6*
