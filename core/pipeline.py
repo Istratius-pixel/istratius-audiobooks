@@ -40,9 +40,26 @@ def _save_json(path, data):
     os.replace(tmp, path)
 
 
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _voice_fingerprint(voice_id):
+    """Отпечаток референса голоса: при замене записи старый кэш не используется."""
+    vd = os.path.join(_ROOT, "voices")
+    parts = []
+    for fn in (f"{voice_id}_ref.wav", f"{voice_id}_ref.txt"):
+        try:
+            st = os.stat(os.path.join(vd, fn))
+            parts.append(f"{st.st_size}:{st.st_mtime_ns}")
+        except OSError:
+            parts.append("-")
+    return ",".join(parts)
+
+
 def book_cache_key(book_path, voice_id):
     st = os.stat(book_path)
-    raw = f"{os.path.abspath(book_path)}|{st.st_size}|{st.st_mtime_ns}|{voice_id}|base-v4"
+    raw = (f"{os.path.abspath(book_path)}|{st.st_size}|{st.st_mtime_ns}|{voice_id}"
+           f"|{_voice_fingerprint(voice_id)}|base-v5")
     return hashlib.md5(raw.encode("utf-8")).hexdigest()[:12]
 
 
