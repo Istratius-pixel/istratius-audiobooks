@@ -26,8 +26,7 @@ config.json
 *.key
 *.pem
 
-# Personal voice recordings (keep private)
-voices/voice_4*
+# Voice recordings not published yet
 voices/voice_5*
 voices/voice_custom_*
 voices/backup/
