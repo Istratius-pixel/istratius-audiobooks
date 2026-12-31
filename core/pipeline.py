@@ -60,7 +60,7 @@ def _voice_fingerprint(voice_id):
 def book_cache_key(book_path, voice_id):
     st = os.stat(book_path)
     raw = (f"{os.path.abspath(book_path)}|{st.st_size}|{st.st_mtime_ns}|{voice_id}"
-           f"|{_voice_fingerprint(voice_id)}|base-v8")
+           f"|{_voice_fingerprint(voice_id)}|base-v9")
     return hashlib.md5(raw.encode("utf-8")).hexdigest()[:12]
 
 
@@ -248,22 +248,8 @@ def build_audiobook(book_path, output_dir, work_dir, voice, engine,
         texts = [stress_mod.apply_overrides(jobs[j]["chunks"][k].text, voice_id=voice["id"]) for j, k in batch]
         results = engine.synthesize_batch(texts, prompt)
         finished = set()
-        for bi, ((j, k), (wav, sr)) in enumerate(zip(batch, results)):
+        for (j, k), (wav, sr) in zip(batch, results):
             job = jobs[j]
-            chunk_text = job["chunks"][k].text
-            targets = pron_mod.targets_in(chunk_text) if pron_mod.available() else []
-            if targets and not pron_mod.check(wav, sr, chunk_text):
-                ok = False
-                for _attempt in range(8):
-                    try:
-                        w2, s2 = engine.synthesize(texts[bi], prompt)
-                    except Exception:
-                        break
-                    wav, sr = w2, s2
-                    if pron_mod.check(wav, sr, chunk_text):
-                        ok = True
-                        break
-                log(f"Проверка ударений ({', '.join(targets)}): {'ок' if ok else 'не удалось'}")
             wav = ax.trim_silence(wav, sr)
             pk = float(np.abs(wav).max()) if wav.size else 0.0
             if pk > 0.9:
